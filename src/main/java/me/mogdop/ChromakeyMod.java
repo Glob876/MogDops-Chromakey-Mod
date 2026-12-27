@@ -71,12 +71,22 @@ public class ChromakeyMod implements ModInitializer {
 
         ServerPlayNetworking.registerGlobalReceiver(ApplyColorPayload.ID, (payload, context) -> {
             context.server().execute(() -> {
-                World world = context.player().getEntityWorld(); // Исправлено: Entity#getWorld() -> Entity#getEntityWorld() в 1.21.9+
+                var player = context.player();
+                World world = player.getEntityWorld(); // Исправлено: Entity#getWorld() -> Entity#getEntityWorld() в 1.21.9+
                 BlockPos pos = payload.pos();
+                if (player.isSpectator()
+                    || player.squaredDistanceTo(pos.getX() + .5, pos.getY() + .5, pos.getZ() + .5) > 64
+                    || (player.getMainHandStack().getItem() != CHROMAKEY_CONTROLLER && player.getOffHandStack().getItem() != CHROMAKEY_CONTROLLER)
+                    || !world.isChunkLoaded(pos)) {
+                    return;
+                }
                 BlockState state = world.getBlockState(pos);
                 if (state.getBlock() instanceof ChromakeyBlock chromakeyBlock) {
-                    chromakeyBlock.propagateState(world, pos, null, payload.rgb());
-                    context.player().sendMessage(Text.literal("Applied color: " + String.format("#%06X", payload.rgb())).formatted(Formatting.GREEN), true);
+                    int rgb = payload.rgb() & 0xFFFFFF;
+                    chromakeyBlock.propagateState(world, pos, null, rgb);
+                    if (ChromakeyConfig.showColorChangeMessage) {
+                        player.sendMessage(Text.translatable("message.mogdops-chromakey-mod.color_changed", String.format("#%06X", rgb)).formatted(Formatting.GREEN), true);
+                    }
                 }
             });
         });

@@ -23,7 +23,7 @@ public class ChromakeyBlockEntity extends BlockEntity {
     }
 
     public void setCustomColor(int color) {
-        this.customColor = color;
+        this.customColor = color & 0xFFFFFF;
         this.markDirty();
         if (world != null) {
             world.updateListeners(pos, getCachedState(), getCachedState(), 3);

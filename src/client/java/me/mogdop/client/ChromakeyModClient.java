@@ -28,11 +28,11 @@ public class ChromakeyModClient implements ClientModInitializer {
                     if (be instanceof ChromakeyBlockEntity chromakeyBe) {
                         int customColor = chromakeyBe.getCustomColor();
                         if (customColor != -1) {
-                            return customColor;
+                            return customColor & 0xFFFFFF;
                         }
                     }
                 }
-                return state.get(ChromakeyBlock.COLOR).getColorHex();
+                return state.get(ChromakeyBlock.COLOR).getColorHex() & 0xFFFFFF;
             }
             return -1;
         }, ChromakeyMod.GREEN_CHROMAKEY_BLOCK);
