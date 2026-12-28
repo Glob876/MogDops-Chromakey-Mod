@@ -1,15 +1,55 @@
+# Gradle
 .gradle/
 build/
+out/
+classes/
 
+# Fabric / Loom
 run/
+runs/
 .fabric/
+remappedSrc/
 
+# IDE
 .idea/
 *.iml
 *.ipr
 *.iws
 .vscode/
+*.launch
+.classpath
+.project
+.settings/
 bin/
-out/
+.factorypath
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
 
+# OS
 .DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and crash dumps
+*.log
+logs/
+crash-reports/
+hs_err_pid*
+replay_pid*
+
+# Editor backups
+*~
+*.swp
+*.swo
+*.bak
+
+# Local environment
+.env
+*.local
+
+# Built archives (keep the Gradle wrapper)
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
